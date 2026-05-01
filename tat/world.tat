@@ -1,0 +1,79 @@
+world = <{
+  label: "World",
+  kind: "world"
+}>
+
+cabin = <{
+  label: "Cabin",
+  kind: "location"
+}>
+
+char1 = <{
+  label: "Char1",
+  kind: "character_ref"
+}>
+
+char2 = <{
+  label: "Char2",
+  kind: "character_ref"
+}>
+
+food = <{
+  label: "Food",
+  kind: "resource",
+  resourceType: "consumable"
+}>
+
+time = <{
+  label: "Time",
+  kind: "world_clock"
+}>
+
+morning = <{
+  label: "Morning",
+  kind: "time_phase"
+}>
+
+afternoon = <{
+  label: "Afternoon",
+  kind: "time_phase"
+}>
+
+evening = <{
+  label: "Evening",
+  kind: "time_phase"
+}>
+
+night = <{
+  label: "Night",
+  kind: "time_phase"
+}>
+
+@seed:
+  nodes: [
+    world,
+    cabin,
+    char1,
+    char2,
+    food,
+    time,
+    morning,
+    afternoon,
+    evening,
+    night
+  ]
+  edges: [
+    [world: "location": cabin],
+    [world: "hasResource": food],
+    [world: "tracks": time],
+
+    [cabin: "contains": char1],
+    [cabin: "contains": char2],
+    [cabin: "contains": food],
+
+    [time: "hasPhase": morning],
+    [time: "hasPhase": afternoon],
+    [time: "hasPhase": evening],
+    [time: "hasPhase": night]
+  ]
+  root: world

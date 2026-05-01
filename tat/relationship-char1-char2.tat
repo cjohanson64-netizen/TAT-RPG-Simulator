@@ -1,0 +1,92 @@
+relationship_char1_char2 = <{
+  label: "Char1 / Char2 Relationship",
+  kind: "relationship"
+}>
+
+char1 = <{
+  label: "Char1",
+  kind: "character_ref"
+}>
+
+char2 = <{
+  label: "Char2",
+  kind: "character_ref"
+}>
+
+trust_for_char2 = <{
+  label: "Trust for Char2",
+  kind: "relationship_metric"
+}>
+
+familiarity_with_char2 = <{
+  label: "Familiarity with Char2",
+  kind: "relationship_metric"
+}>
+
+gratitude_toward_char2 = <{
+  label: "Gratitude toward Char2",
+  kind: "relationship_metric"
+}>
+
+frustration_toward_char2 = <{
+  label: "Frustration toward Char2",
+  kind: "relationship_metric"
+}>
+
+trust_for_char1 = <{
+  label: "Trust for Char1",
+  kind: "relationship_metric"
+}>
+
+familiarity_with_char1 = <{
+  label: "Familiarity with Char1",
+  kind: "relationship_metric"
+}>
+
+gratitude_toward_char1 = <{
+  label: "Gratitude toward Char1",
+  kind: "relationship_metric"
+}>
+
+frustration_toward_char1 = <{
+  label: "Frustration toward Char1",
+  kind: "relationship_metric"
+}>
+
+recent_memories = <{
+  label: "Recent Memories",
+  kind: "memory_store"
+}>
+
+@seed:
+  nodes: [
+    relationship_char1_char2,
+    char1,
+    char2,
+    trust_for_char2,
+    familiarity_with_char2,
+    gratitude_toward_char2,
+    frustration_toward_char2,
+    trust_for_char1,
+    familiarity_with_char1,
+    gratitude_toward_char1,
+    frustration_toward_char1,
+    recent_memories
+  ]
+  edges: [
+    [relationship_char1_char2: "connects": char1],
+    [relationship_char1_char2: "connects": char2],
+
+    [char1: "hasRelationshipMetric": trust_for_char2],
+    [char1: "hasRelationshipMetric": familiarity_with_char2],
+    [char1: "hasRelationshipMetric": gratitude_toward_char2],
+    [char1: "hasRelationshipMetric": frustration_toward_char2],
+
+    [char2: "hasRelationshipMetric": trust_for_char1],
+    [char2: "hasRelationshipMetric": familiarity_with_char1],
+    [char2: "hasRelationshipMetric": gratitude_toward_char1],
+    [char2: "hasRelationshipMetric": frustration_toward_char1],
+
+    [relationship_char1_char2: "stores": recent_memories]
+  ]
+  root: relationship_char1_char2

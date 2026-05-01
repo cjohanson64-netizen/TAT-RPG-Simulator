@@ -1,0 +1,55 @@
+char2 = <{
+  label: "Char2",
+  kind: "character",
+  displayName: "Char2"
+}>
+
+hunger = <{
+  label: "Hunger",
+  kind: "need"
+}>
+
+energy = <{
+  label: "Energy",
+  kind: "need"
+}>
+
+neutral = <{
+  label: "Neutral",
+  kind: "mood"
+}>
+
+share_food = <{
+  label: "Share Food",
+  kind: "action"
+}>
+
+refuse_food = <{
+  label: "Refuse Food",
+  kind: "action"
+}>
+
+wait = <{
+  label: "Wait",
+  kind: "action"
+}>
+
+@seed:
+  nodes: [
+    char2,
+    hunger,
+    energy,
+    neutral,
+    share_food,
+    refuse_food,
+    wait
+  ]
+  edges: [
+    [char2: "hasNeed": hunger],
+    [char2: "hasNeed": energy],
+    [char2: "hasMood": neutral],
+    [char2: "canPerform": share_food],
+    [char2: "canPerform": refuse_food],
+    [char2: "canPerform": wait]
+  ]
+  root: char2

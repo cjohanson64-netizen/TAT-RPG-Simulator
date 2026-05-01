@@ -285,4 +285,4 @@ python3 -m backend.main
 
 ## License
 
-MIT# TAT-RPG-Simulator
+MIT

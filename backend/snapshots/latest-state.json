@@ -1,0 +1,228 @@
+{
+  "world": {
+    "location": "Cabin",
+    "time": {
+      "day": 6,
+      "phase": "morning",
+      "tick": 20
+    },
+    "resources": {
+      "food": 1
+    }
+  },
+  "characters": {
+    "char1": {
+      "id": "char1",
+      "displayName": "Char1",
+      "needs": {
+        "hunger": 46,
+        "energy": 43
+      },
+      "mood": "neutral",
+      "currentAction": null
+    },
+    "char2": {
+      "id": "char2",
+      "displayName": "Char2",
+      "needs": {
+        "hunger": 19,
+        "energy": 76
+      },
+      "mood": "neutral",
+      "currentAction": null
+    }
+  },
+  "relationship": {
+    "id": "relationship-char1-char2",
+    "char1ToChar2": {
+      "trust": 58,
+      "familiarity": 30,
+      "gratitude": 12,
+      "frustration": 0
+    },
+    "char2ToChar1": {
+      "trust": 66,
+      "familiarity": 25,
+      "gratitude": 24,
+      "frustration": 0
+    },
+    "recentMemories": [
+      "Char2 shared food with Char1.",
+      "Char1 shared food with Char2.",
+      "Char1 shared food with Char2."
+    ]
+  },
+  "eventLog": [
+    {
+      "tick": 0,
+      "day": 1,
+      "phase": "morning",
+      "category": "food",
+      "text": "Char1 ate some food.",
+      "actor": "char1",
+      "target": null
+    },
+    {
+      "tick": 2,
+      "day": 1,
+      "phase": "evening",
+      "category": "social",
+      "text": "Char1 asked Char2 for food.",
+      "actor": "char1",
+      "target": "char2"
+    },
+    {
+      "tick": 2,
+      "day": 1,
+      "phase": "evening",
+      "category": "social",
+      "text": "Char2 shared food with Char1.",
+      "actor": "char2",
+      "target": "char1"
+    },
+    {
+      "tick": 3,
+      "day": 1,
+      "phase": "night",
+      "category": "food",
+      "text": "Char2 ate some food.",
+      "actor": "char2",
+      "target": null
+    },
+    {
+      "tick": 4,
+      "day": 2,
+      "phase": "morning",
+      "category": "rest",
+      "text": "Char1 rested and recovered energy.",
+      "actor": "char1",
+      "target": null
+    },
+    {
+      "tick": 5,
+      "day": 2,
+      "phase": "afternoon",
+      "category": "gather",
+      "text": "Char2 gathered food.",
+      "actor": "char2",
+      "target": null
+    },
+    {
+      "tick": 7,
+      "day": 2,
+      "phase": "night",
+      "category": "rest",
+      "text": "Char2 rested and recovered energy.",
+      "actor": "char2",
+      "target": null
+    },
+    {
+      "tick": 8,
+      "day": 3,
+      "phase": "morning",
+      "category": "food",
+      "text": "Char1 ate some food.",
+      "actor": "char1",
+      "target": null
+    },
+    {
+      "tick": 9,
+      "day": 3,
+      "phase": "afternoon",
+      "category": "social",
+      "text": "Char2 asked Char1 for food.",
+      "actor": "char2",
+      "target": "char1"
+    },
+    {
+      "tick": 9,
+      "day": 3,
+      "phase": "afternoon",
+      "category": "social",
+      "text": "Char1 shared food with Char2.",
+      "actor": "char1",
+      "target": "char2"
+    },
+    {
+      "tick": 10,
+      "day": 3,
+      "phase": "evening",
+      "category": "gather",
+      "text": "Char1 gathered food.",
+      "actor": "char1",
+      "target": null
+    },
+    {
+      "tick": 11,
+      "day": 3,
+      "phase": "night",
+      "category": "rest",
+      "text": "Char2 rested and recovered energy.",
+      "actor": "char2",
+      "target": null
+    },
+    {
+      "tick": 12,
+      "day": 4,
+      "phase": "morning",
+      "category": "rest",
+      "text": "Char1 rested and recovered energy.",
+      "actor": "char1",
+      "target": null
+    },
+    {
+      "tick": 13,
+      "day": 4,
+      "phase": "afternoon",
+      "category": "food",
+      "text": "Char2 ate some food.",
+      "actor": "char2",
+      "target": null
+    },
+    {
+      "tick": 14,
+      "day": 4,
+      "phase": "evening",
+      "category": "food",
+      "text": "Char1 ate some food.",
+      "actor": "char1",
+      "target": null
+    },
+    {
+      "tick": 15,
+      "day": 4,
+      "phase": "night",
+      "category": "gather",
+      "text": "Char2 gathered food.",
+      "actor": "char2",
+      "target": null
+    },
+    {
+      "tick": 17,
+      "day": 5,
+      "phase": "afternoon",
+      "category": "rest",
+      "text": "Char2 rested and recovered energy.",
+      "actor": "char2",
+      "target": null
+    },
+    {
+      "tick": 19,
+      "day": 5,
+      "phase": "night",
+      "category": "social",
+      "text": "Char2 asked Char1 for food.",
+      "actor": "char2",
+      "target": "char1"
+    },
+    {
+      "tick": 19,
+      "day": 5,
+      "phase": "night",
+      "category": "social",
+      "text": "Char1 shared food with Char2.",
+      "actor": "char1",
+      "target": "char2"
+    }
+  ]
+}

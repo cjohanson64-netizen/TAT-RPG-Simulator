@@ -1,0 +1,113 @@
+effects = <{
+  label: "Effects",
+  kind: "effect_catalog"
+}>
+
+world_food = <{
+  label: "World Food",
+  kind: "resource_target"
+}>
+
+food_shared = <{
+  label: "Food Shared",
+  kind: "effect",
+  effectType: "positive_social_event"
+}>
+
+food_refused = <{
+  label: "Food Refused",
+  kind: "effect",
+  effectType: "negative_social_event"
+}>
+
+food_gathered = <{
+  label: "Food Gathered",
+  kind: "effect",
+  effectType: "resource_recovery_event"
+}>
+
+wait_effect = <{
+  label: "Wait Effect",
+  kind: "effect",
+  effectType: "neutral_event"
+}>
+
+actor_hunger = <{
+  label: "Actor Hunger",
+  kind: "state_target"
+}>
+
+target_energy = <{
+  label: "Target Energy",
+  kind: "state_target"
+}>
+
+actor_energy = <{
+  label: "Actor Energy",
+  kind: "state_target"
+}>
+
+actor_trust = <{
+  label: "Actor Trust",
+  kind: "relationship_target"
+}>
+
+actor_gratitude = <{
+  label: "Actor Gratitude",
+  kind: "relationship_target"
+}>
+
+actor_frustration = <{
+  label: "Actor Frustration",
+  kind: "relationship_target"
+}>
+
+shared_food_memory = <{
+  label: "Shared Food Memory",
+  kind: "memory"
+}>
+
+refused_food_memory = <{
+  label: "Refused Food Memory",
+  kind: "memory"
+}>
+
+@seed:
+  nodes: [
+    effects,
+    world_food,
+    food_shared,
+    food_refused,
+    food_gathered,
+    wait_effect,
+    actor_hunger,
+    target_energy,
+    actor_energy,
+    actor_trust,
+    actor_gratitude,
+    actor_frustration,
+    shared_food_memory,
+    refused_food_memory
+
+  ]
+  edges: [
+    [effects: "contains": food_shared],
+    [effects: "contains": food_refused],
+    [effects: "contains": wait_effect],
+    [effects: "contains": food_gathered],
+
+    [food_shared: "decreases": actor_hunger],
+    [food_shared: "decreases": target_energy],
+    [food_shared: "increases": actor_trust],
+    [food_shared: "increases": actor_gratitude],
+    [food_shared: "createsMemory": shared_food_memory],
+
+    [food_refused: "increases": actor_frustration],
+    [food_refused: "decreases": actor_trust],
+    [food_refused: "createsMemory": refused_food_memory],
+
+    [food_gathered: "increases": world_food],
+    [food_gathered: "decreases": actor_energy],
+    [food_gathered: "increases": actor_hunger]
+  ]
+  root: effects

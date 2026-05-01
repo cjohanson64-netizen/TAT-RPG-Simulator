@@ -1,0 +1,130 @@
+actions = <{
+  label: "Actions",
+  kind: "action_catalog"
+}>
+
+ask_for_food = <{
+  label: "Ask for Food",
+  kind: "action",
+  actionType: "social_request"
+}>
+
+share_food = <{
+  label: "Share Food",
+  kind: "action",
+  actionType: "helpful_response"
+}>
+
+refuse_food = <{
+  label: "Refuse Food",
+  kind: "action",
+  actionType: "boundary_response"
+}>
+
+gather_food = <{
+  label: "Gather Food",
+  kind: "action",
+  actionType: "resource_recovery"
+}>
+
+wait = <{
+  label: "Wait",
+  kind: "action",
+  actionType: "idle"
+}>
+
+requester = <{
+  label: "Requester",
+  kind: "action_role"
+}>
+
+potential_helper = <{
+  label: "Potential Helper",
+  kind: "action_role"
+}>
+
+hunger_high = <{
+  label: "High Hunger",
+  kind: "condition"
+}>
+
+food_available = <{
+  label: "Food Available",
+  kind: "condition"
+}>
+
+food_unavailable = <{
+  label: "Food Unavailable",
+  kind: "condition"
+}>
+
+trust_sufficient = <{
+  label: "Trust Sufficient",
+  kind: "condition"
+}>
+
+energy_sufficient = <{
+  label: "Energy Sufficient",
+  kind: "condition"
+}>
+
+energy_available = <{
+  label: "Energy Available",
+  kind: "condition"
+}>
+
+trust_too_low = <{
+  label: "Trust Too Low",
+  kind: "condition"
+}>
+
+energy_too_low = <{
+  label: "Energy Too Low",
+  kind: "condition"
+}>
+
+
+@seed:
+  nodes: [
+    actions,
+    ask_for_food,
+    share_food,
+    refuse_food,
+    wait,
+    requester,
+    potential_helper,
+    hunger_high,
+    food_available,
+    trust_sufficient,
+    energy_sufficient,
+    trust_too_low,
+    energy_too_low,
+    food_unavailable,
+    gather_food,
+    energy_available
+  ]
+  edges: [
+    [actions: "contains": ask_for_food],
+    [actions: "contains": share_food],
+    [actions: "contains": refuse_food],
+    [actions: "contains": wait],
+    [actions: "contains": gather_food],
+
+    [ask_for_food: "actorRole": requester],
+    [ask_for_food: "targetRole": potential_helper],
+    [ask_for_food: "requires": hunger_high],
+    [ask_for_food: "requires": food_available],
+
+    [share_food: "requires": food_available],
+    [share_food: "requires": trust_sufficient],
+    [share_food: "requires": energy_sufficient],
+
+    [gather_food: "requires": food_unavailable],
+    [gather_food: "requires": hunger_high],
+    [gather_food: "requires": energy_available],
+
+    [refuse_food: "mayResultFrom": trust_too_low],
+    [refuse_food: "mayResultFrom": energy_too_low],
+    [refuse_food: "mayResultFrom": food_unavailable]
+  ]
+  root: actions
